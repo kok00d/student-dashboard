@@ -1,0 +1,7 @@
+Stage,Features,CV Accuracy (%),Val Accuracy (%),Precision,Recall,F1-Score,Notes
+1. Base,51,48.76,42.16,0.4089,0.4216,0.414,Default Random Forest on imbalanced data
+2. SMOTE,51,67.03,47.06,0.4686,0.4706,0.4695,"Balanced train set via SMOTE ({'High': np.int64(187), 'Low': np.int64(187), 'Moderate': np.int64(187)})"
+3. Hyperparameter Tuning,51,68.46,42.16,0.4199,0.4216,0.4203,"Best params: {'max_depth': 10, 'min_samples_leaf': 1, 'min_samples_split': 2, 'n_estimators': 100}"
+4a. Feature Selection (Filter > 0.90),49,67.92,44.12,0.4391,0.4412,0.4396,"Dropped 2 correlated features: ['Last_Caffeine_Time_Do not drink caffeine', 'Physical_Activity_Weekly_30 minutes']"
+4b. Feature Selection (RFE Top 10),10,55.27,48.04,0.4793,0.4804,0.4796,Selected via Recursive Feature Elimination
+4c. Feature Selection (Embedded Top 10),10,62.74,42.16,0.432,0.4216,0.4252,Top features by Random Forest impurity importance
